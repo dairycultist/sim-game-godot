@@ -5,20 +5,6 @@
 [ext_resource type="Shader" uid="uid://cqs0pfulnnhne" path="res://ground.gdshader" id="3_aqk2v"]
 [ext_resource type="Texture2D" uid="uid://djckka0r18a4x" path="res://ground.png" id="4_aqk2v"]
 
-[sub_resource type="Gradient" id="Gradient_aqk2v"]
-offsets = PackedFloat32Array(0.33796296, 0.5833333, 1)
-colors = PackedColorArray(0, 0, 0, 1, 0.9583333, 0.9583333, 0.9583333, 1, 1, 1, 1, 1)
-
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_tlwt5"]
-noise_type = 2
-fractal_type = 0
-fractal_octaves = 1
-cellular_return_type = 0
-
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_fj7yv"]
-noise = SubResource("FastNoiseLite_tlwt5")
-color_ramp = SubResource("Gradient_aqk2v")
-
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_dwbse"]
 noise_type = 2
 frequency = 0.0426
@@ -38,20 +24,34 @@ shader_parameter/tex = ExtResource("4_aqk2v")
 [sub_resource type="QuadMesh" id="QuadMesh_lxpj2"]
 size = Vector2(4096, 4096)
 
+[sub_resource type="Gradient" id="Gradient_dwbse"]
+offsets = PackedFloat32Array(0.6157407, 0.6435185)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_036b0"]
+frequency = 0.064
+fractal_octaves = 2
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_aqk2v"]
+width = 64
+height = 64
+noise = SubResource("FastNoiseLite_036b0")
+color_ramp = SubResource("Gradient_dwbse")
+
 [node name="Node2D" type="Node2D" unique_id=1632899304]
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1774086665]
+zoom = Vector2(0.155, 0.155)
 limit_left = -4096
 limit_top = -4096
 limit_right = 4096
 limit_bottom = 4096
 
-[node name="Walls" type="TileMapLayer" parent="." unique_id=823235035]
-tile_set = ExtResource("1_f3sb7")
-script = ExtResource("2_fj7yv")
-noise = SubResource("NoiseTexture2D_fj7yv")
-
 [node name="MeshInstance2D" type="MeshInstance2D" parent="." unique_id=2046333983]
 texture_repeat = 3
 material = SubResource("ShaderMaterial_oirwl")
 mesh = SubResource("QuadMesh_lxpj2")
+
+[node name="Walls" type="TileMapLayer" parent="." unique_id=823235035]
+tile_set = ExtResource("1_f3sb7")
+script = ExtResource("2_fj7yv")
+noise = SubResource("NoiseTexture2D_aqk2v")
