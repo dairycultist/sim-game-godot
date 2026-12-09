@@ -1,9 +1,11 @@
-[gd_scene format=3 uid="uid://bgvw84xdx6q5e"]
+[gd_scene format=4 uid="uid://bgvw84xdx6q5e"]
 
 [ext_resource type="TileSet" uid="uid://chtv87erx4dol" path="res://wall.tres" id="1_f3sb7"]
 [ext_resource type="Script" uid="uid://dfegq310wtdf" path="res://walls.gd" id="2_fj7yv"]
 [ext_resource type="Shader" uid="uid://cqs0pfulnnhne" path="res://ground.gdshader" id="3_aqk2v"]
+[ext_resource type="Texture2D" uid="uid://c6e57pnwte55o" path="res://icon.svg" id="4_036b0"]
 [ext_resource type="Texture2D" uid="uid://djckka0r18a4x" path="res://ground.png" id="4_aqk2v"]
+[ext_resource type="Shader" uid="uid://cmkroacyuxmq3" path="res://wall.gdshader" id="5_dwbse"]
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_dwbse"]
 noise_type = 2
@@ -37,21 +39,45 @@ height = 64
 noise = SubResource("FastNoiseLite_036b0")
 color_ramp = SubResource("Gradient_dwbse")
 
-[node name="Node2D" type="Node2D" unique_id=1632899304]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_dwbse"]
+shader = ExtResource("5_dwbse")
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=1774086665]
-zoom = Vector2(0.155, 0.155)
-limit_left = -4096
-limit_top = -4096
-limit_right = 4096
-limit_bottom = 4096
+[sub_resource type="ViewportTexture" id="ViewportTexture_036b0"]
+viewport_path = NodePath("SubViewport")
+
+[node name="Node2D" type="Node2D" unique_id=1632899304]
 
 [node name="MeshInstance2D" type="MeshInstance2D" parent="." unique_id=2046333983]
 texture_repeat = 3
 material = SubResource("ShaderMaterial_oirwl")
 mesh = SubResource("QuadMesh_lxpj2")
 
-[node name="Walls" type="TileMapLayer" parent="." unique_id=823235035]
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1774086665]
+zoom = Vector2(0.5, 0.5)
+limit_left = -4096
+limit_top = -4096
+limit_right = 4096
+limit_bottom = 4096
+
+[node name="SubViewport" type="SubViewport" parent="." unique_id=977788967]
+disable_3d = true
+transparent_bg = true
+handle_input_locally = false
+size = Vector2i(4096, 4096)
+render_target_update_mode = 4
+
+[node name="Walls" type="TileMapLayer" parent="SubViewport" unique_id=823235035]
+tile_map_data = PackedByteArray("AAD9//3/AQAAAAAAAAD9//7/AQAAAAEAAAD9////AQAAAAIAAAD+////AQABAAIAAAD/////AQABAAIAAAAAAP//AQAFAAQAAAABAP7/AQABAAIAAAACAP7/AQACAAIAAAACAP3/AQACAAAAAAABAPz/AQACAAAAAAAAAPz/AQAAAAAAAAD///3/AQABAAAAAAD+//7/AQABAAEAAAAAAP7/AQAAAAQAAAD///7/AQABAAEAAAD+//3/AQABAAAAAAAAAP3/AQABAAUAAAABAP3/AQAAAAUAAAAAAAAAAQADAAEAAAAAAAEAAQAGAAUAAAABAAEAAQABAAMAAAACAAEAAQAHAAUAAAACAAAAAQAGAAQAAAADAAAAAQAHAAUAAAADAP//AQADAAAAAAA=")
 tile_set = ExtResource("1_f3sb7")
 script = ExtResource("2_fj7yv")
 noise = SubResource("NoiseTexture2D_aqk2v")
+
+[node name="Camera2D" type="Camera2D" parent="SubViewport" unique_id=847506940]
+
+[node name="Walls render" type="Sprite2D" parent="." unique_id=1422647878]
+texture_filter = 1
+material = SubResource("ShaderMaterial_dwbse")
+texture = SubResource("ViewportTexture_036b0")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1540944912]
+texture = ExtResource("4_036b0")
