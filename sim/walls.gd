@@ -10,8 +10,6 @@ func _ready() -> void:
 	navgrid.region = Rect2i(-32, -32, 64, 64)
 	navgrid.cell_size = Vector2(64, 64)
 	navgrid.update()
-	#print(navgrid.get_id_path(Vector2i(0, 0), Vector2i(3, 4))) # Prints [(0, 0), (1, 1), (2, 2), (3, 3), (3, 4)]
-	#print(navgrid.get_point_path(Vector2i(0, 0), Vector2i(3, 4))) # Prints [(0, 0), (16, 16), (32, 32), (48, 48), (48, 64)]
 	
 	# create walls
 	await noise.changed
@@ -26,3 +24,8 @@ func _ready() -> void:
 				navgrid.set_point_solid(Vector2i(x, y), true)
 	
 	set_cells_terrain_connect(cells, 0, 0)
+
+func get_pos_path(origin: Vector2, dest: Vector2):
+	
+	@warning_ignore("narrowing_conversion")
+	return navgrid.get_id_path(local_to_map(origin), local_to_map(dest))

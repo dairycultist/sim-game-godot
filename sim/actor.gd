@@ -8,5 +8,19 @@ extends Sprite2D
 # a priority system, where characteristics can return an int saying how important
 # acting on their active behaviour is. the highest is chosen by the actor
 
+var tiles: TileMapLayer
+var dest: Vector2
+
+func _ready() -> void:
+	tiles = get_parent()
+	dest = global_position
+
 func _process(delta: float) -> void:
-	print(get_local_mouse_position())
+	
+	var path: PackedVector2Array = tiles.get_pos_path(global_position, get_global_mouse_position())
+	
+	if path.size() > 1:
+		dest = path[1]
+	
+	global_position.x = move_toward(global_position.x, dest.x * 64.0, delta * 100.0)
+	global_position.y = move_toward(global_position.y, dest.y * 64.0, delta * 100.0)

@@ -1,11 +1,10 @@
-[gd_scene format=4 uid="uid://bgvw84xdx6q5e"]
+[gd_scene format=3 uid="uid://bgvw84xdx6q5e"]
 
 [ext_resource type="TileSet" uid="uid://chtv87erx4dol" path="res://wall.tres" id="1_f3sb7"]
 [ext_resource type="Script" uid="uid://dfegq310wtdf" path="res://walls.gd" id="2_fj7yv"]
 [ext_resource type="Shader" uid="uid://cqs0pfulnnhne" path="res://ground.gdshader" id="3_aqk2v"]
 [ext_resource type="Texture2D" uid="uid://c6e57pnwte55o" path="res://icon.svg" id="4_036b0"]
 [ext_resource type="Texture2D" uid="uid://djckka0r18a4x" path="res://ground.png" id="4_aqk2v"]
-[ext_resource type="Shader" uid="uid://cmkroacyuxmq3" path="res://wall.gdshader" id="5_dwbse"]
 [ext_resource type="Script" uid="uid://d17qbjnr1a0ag" path="res://actor.gd" id="6_pkg7o"]
 [ext_resource type="Texture2D" uid="uid://dqik53yxd7cup" path="res://light.png" id="8_gbfbk"]
 
@@ -41,12 +40,6 @@ height = 64
 noise = SubResource("FastNoiseLite_036b0")
 color_ramp = SubResource("Gradient_dwbse")
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_dwbse"]
-shader = ExtResource("5_dwbse")
-
-[sub_resource type="ViewportTexture" id="ViewportTexture_036b0"]
-viewport_path = NodePath("SubViewport")
-
 [node name="Node2D" type="Node2D" unique_id=1632899304]
 
 [node name="MeshInstance2D" type="MeshInstance2D" parent="." unique_id=2046333983]
@@ -62,27 +55,22 @@ limit_right = 4096
 limit_bottom = 4096
 
 [node name="Walls" type="TileMapLayer" parent="." unique_id=823235035]
-tile_map_data = PackedByteArray("AAD9//3/AQABAAAAAAD9//7/AQABAAQAAAD9////AQAAAAIAAAD+////AQABAAIAAAD/////AQABAAIAAAAAAP//AQAFAAQAAAABAP7/AQABAAIAAAACAP7/AQACAAIAAAACAP3/AQACAAAAAAABAPz/AQACAAAAAAAAAPz/AQAAAAAAAAD///3/AQABAAAAAAD+//7/AQABAAEAAAAAAP7/AQAAAAQAAAD///7/AQABAAEAAAD+//3/AQABAAAAAAAAAP3/AQABAAUAAAABAP3/AQAAAAUAAAAAAAAAAQADAAEAAAAAAAEAAQAGAAUAAAABAAEAAQABAAMAAAACAAEAAQAHAAUAAAACAAAAAQAGAAQAAAADAAAAAQAHAAUAAAADAP//AQADAAAAAAD8//7/AQABAAIAAAD7//7/AQAAAAIAAAD8//3/AQABAAAAAAD7//3/AQAAAAAAAAA=")
 tile_set = ExtResource("1_f3sb7")
 collision_enabled = false
 navigation_enabled = false
 script = ExtResource("2_fj7yv")
 noise = SubResource("NoiseTexture2D_aqk2v")
 
-[node name="Actor" type="Sprite2D" parent="." unique_id=1540944912]
-position = Vector2(-55.005, 80.595)
+[node name="Actor" type="Sprite2D" parent="Walls" unique_id=1540944912]
+position = Vector2(-607, -4)
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("4_036b0")
 script = ExtResource("6_pkg7o")
 
 [node name="PointLight2D" type="PointLight2D" parent="." unique_id=1304093511]
-position = Vector2(-253, -39)
+position = Vector2(-133, 79)
+energy = 0.2
 shadow_enabled = true
 shadow_filter = 1
 shadow_filter_smooth = 2.0
 texture = ExtResource("8_gbfbk")
-
-[node name="Walls render" type="Sprite2D" parent="." unique_id=1422647878]
-texture_filter = 1
-material = SubResource("ShaderMaterial_dwbse")
-texture = SubResource("ViewportTexture_036b0")
