@@ -1,7 +1,6 @@
 [gd_resource type="TileSet" format=3 uid="uid://chtv87erx4dol"]
 
-[ext_resource type="Texture2D" uid="uid://dyvypwgdur7i5" path="res://wall.png" id="1_x2gcn"]
-[ext_resource type="Texture2D" uid="uid://didwgp4qptswf" path="res://wall_normal.png" id="2_muubj"]
+[ext_resource type="Texture2D" uid="uid://c2e372qohspcp" path="res://wall_texture.tres" id="1_x2gcn"]
 
 [sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_5h566"]
 polygon = PackedVector2Array(-26.181818, -26.181818, 32, -26.181818, 32, 32, -26.181818, 32)
@@ -34,17 +33,19 @@ polygon = PackedVector2Array(-32, -32, 26.18182, -32, 26.18182, 32, -32, 32)
 polygon = PackedVector2Array(-32, -32, 26.18182, -32, 26.18182, -2.90909, -32, -2.90909)
 
 [sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_fcsdd"]
-polygon = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+polygon = PackedVector2Array(-26.181818, -26.181818, 26.18182, -26.181818, 26.18182, 32, -26.181818, 32)
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_4fou1"]
+polygon = PackedVector2Array(-26.181818, -32, 26.18182, -32, 26.18182, 32, -26.181818, 32)
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_it863"]
+polygon = PackedVector2Array(-26.181818, -32, 26.18182, -32, 26.18182, -2.90909, -26.181818, -2.90909)
 
 [sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_gxv8l"]
 polygon = PackedVector2Array(-26.181818, -26.181818, 26.18182, -26.181818, 26.18182, -2.90909, -26.181818, -2.90909)
 
-[sub_resource type="CanvasTexture" id="CanvasTexture_gbfbk"]
-diffuse_texture = ExtResource("1_x2gcn")
-normal_texture = ExtResource("2_muubj")
-
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_muubj"]
-texture = SubResource("CanvasTexture_gbfbk")
+texture = ExtResource("1_x2gcn")
 texture_region_size = Vector2i(64, 64)
 0:0/0 = 0
 0:0/0/terrain_set = 0
@@ -189,12 +190,12 @@ texture_region_size = Vector2i(64, 64)
 3:2/0 = 0
 3:2/0/terrain_set = 0
 3:2/0/terrain = 0
-3:2/0/occlusion_layer_0/polygon_0/polygon = SubResource("OccluderPolygon2D_fcsdd")
+3:2/0/occlusion_layer_0/polygon_0/polygon = SubResource("OccluderPolygon2D_it863")
 3:2/0/terrains_peering_bit/top_side = 0
 3:1/0 = 0
 3:1/0/terrain_set = 0
 3:1/0/terrain = 0
-3:1/0/occlusion_layer_0/polygon_0/polygon = SubResource("OccluderPolygon2D_fcsdd")
+3:1/0/occlusion_layer_0/polygon_0/polygon = SubResource("OccluderPolygon2D_4fou1")
 3:1/0/terrains_peering_bit/bottom_side = 0
 3:1/0/terrains_peering_bit/top_side = 0
 3:0/0 = 0
