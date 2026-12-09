@@ -20,7 +20,7 @@ func _process(delta: float) -> void:
 	var path: PackedVector2Array = tiles.get_pos_path(global_position, get_global_mouse_position())
 	
 	if path.size() > 1:
-		dest = path[1]
+		dest = path[1] * 64.0 + Vector2(32.0, 32.0)
 	
-	global_position.x = move_toward(global_position.x, dest.x * 64.0, delta * 100.0)
-	global_position.y = move_toward(global_position.y, dest.y * 64.0, delta * 100.0)
+	global_position.x = move_toward(global_position.x, dest.x, delta * 100.0)
+	global_position.y = move_toward(global_position.y, dest.y, delta * 100.0)

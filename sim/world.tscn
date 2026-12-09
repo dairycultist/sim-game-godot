@@ -3,6 +3,7 @@
 [ext_resource type="TileSet" uid="uid://chtv87erx4dol" path="res://wall.tres" id="1_f3sb7"]
 [ext_resource type="Script" uid="uid://dfegq310wtdf" path="res://walls.gd" id="2_fj7yv"]
 [ext_resource type="Shader" uid="uid://cqs0pfulnnhne" path="res://ground.gdshader" id="3_aqk2v"]
+[ext_resource type="Script" uid="uid://cyrqsyfsssklf" path="res://camera.gd" id="3_gbfbk"]
 [ext_resource type="Texture2D" uid="uid://c6e57pnwte55o" path="res://icon.svg" id="4_036b0"]
 [ext_resource type="Texture2D" uid="uid://djckka0r18a4x" path="res://ground.png" id="4_aqk2v"]
 [ext_resource type="Script" uid="uid://d17qbjnr1a0ag" path="res://actor.gd" id="6_pkg7o"]
@@ -47,12 +48,13 @@ texture_repeat = 3
 material = SubResource("ShaderMaterial_oirwl")
 mesh = SubResource("QuadMesh_lxpj2")
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=1774086665]
+[node name="Camera" type="Camera2D" parent="." unique_id=1774086665]
 zoom = Vector2(0.5, 0.5)
 limit_left = -4096
 limit_top = -4096
 limit_right = 4096
 limit_bottom = 4096
+script = ExtResource("3_gbfbk")
 
 [node name="Walls" type="TileMapLayer" parent="." unique_id=823235035]
 tile_set = ExtResource("1_f3sb7")

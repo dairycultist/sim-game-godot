@@ -27,5 +27,10 @@ func _ready() -> void:
 
 func get_pos_path(origin: Vector2, dest: Vector2):
 	
-	@warning_ignore("narrowing_conversion")
-	return navgrid.get_id_path(local_to_map(origin), local_to_map(dest))
+	var a := local_to_map(origin)
+	var b := local_to_map(dest)
+	
+	if not navgrid.region.has_point(b):
+		return []
+	
+	return navgrid.get_id_path(a, b)
