@@ -10,7 +10,7 @@ vec4 blur_size(sampler2D tex,vec2 fragCoord, vec2 pixelSize) {
     int x_min = max(int(pixel.x-strengthFloat), 0);
     int x_max = min(int(pixel.x+strengthFloat), int(1./pixelSize.x));
     int y_min = max(int(pixel.y-strengthFloat), 0);
-    int y_max = min(int(pixel.y+strengthFloat), int(1./pixelSize.y));
+    int y_max = min(int(pixel.y), int(1./pixelSize.y));
 
     int count =0;
 
@@ -29,5 +29,5 @@ vec4 blur_size(sampler2D tex,vec2 fragCoord, vec2 pixelSize) {
 }
 
 void fragment() {
-    COLOR += blur_size(TEXTURE, UV + vec2(0.0, -0.001), TEXTURE_PIXEL_SIZE * 6.3) * vec4(0.0, 0.0, 0.0, (1.0 - COLOR.a) * 0.3);
+    COLOR += blur_size(TEXTURE, UV, TEXTURE_PIXEL_SIZE * 6.3) * vec4(0.0, 0.0, 0.0, (1.0 - COLOR.a) * 0.25);
 }
