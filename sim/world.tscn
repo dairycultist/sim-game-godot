@@ -76,7 +76,7 @@ texture = ExtResource("4_036b0")
 script = ExtResource("6_pkg7o")
 
 [node name="PointLight2D" type="PointLight2D" parent="." unique_id=1304093511]
-position = Vector2(338, -3)
+position = Vector2(230, -249)
 shadow_enabled = true
 shadow_filter = 1
 shadow_filter_smooth = 2.0
